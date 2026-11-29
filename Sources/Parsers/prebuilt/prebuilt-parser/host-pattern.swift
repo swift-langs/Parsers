@@ -1,18 +1,21 @@
 import Foundation
 
 extension Prebuilt {
-    public enum CORSOriginPatternError: Error, LocalizedError, Sendable {
+    public enum HostPatternError: Error, LocalizedError, Sendable {
         case invalidHost(String, Error)
 
         public var errorDescription: String? {
             switch self {
             case .invalidHost(let host, let error):
-                return "Invalid CORS origin host pattern '\(host)': \(error.localizedDescription)"
+                return "Invalid host pattern '\(host)': \(error.localizedDescription)"
             }
         }
     }
 
-    public struct CORSOriginPattern: Sendable, Hashable {
+    /// Hosts a pattern accepts: exact names (`exact`, `family` with
+    /// subdomains and prefixes such as `www`/`test`), or every subdomain of
+    /// a base (`subdomains(of:)`). Used for CORS origins and host routing.
+    public struct HostPattern: Sendable, Hashable {
         public enum Kind: Sendable, Hashable {
             case exactHosts([DomainName])
             case subdomains(base: DomainName, includeApex: Bool)
@@ -28,13 +31,13 @@ extension Prebuilt {
 
         public static func exact(
             _ host: String,
-            includeWWWVariant: Bool = false
+            includeWWW: Bool = false
         ) throws -> Self {
             var hosts: [DomainName] = [
                 try parseHost(host)
             ]
 
-            if includeWWWVariant {
+            if includeWWW {
                 hosts.append(
                     try parseHost(
                         "www.\(hosts[0].rawValue)"
@@ -53,10 +56,10 @@ extension Prebuilt {
             base: String,
             subdomains: [String] = [],
             includeApex: Bool = true,
-            variantPrefixes: [String] = [],
-            includeWWWVariants: Bool = false,
-            includeVariantCombinations: Bool = true,
-            includeVariantPermutations: Bool = true
+            prefixes: [String] = [],
+            includeWWW: Bool = false,
+            combinations: Bool = true,
+            permutations: Bool = true
         ) throws -> Self {
             let baseHost = try parseHost(base)
 
@@ -74,23 +77,23 @@ extension Prebuilt {
                 )
             }
 
-            var variants = variantPrefixes
+            var allPrefixes = prefixes
 
-            if includeWWWVariants {
-                variants.append("www")
+            if includeWWW {
+                allPrefixes.append("www")
             }
 
-            let normalizedVariants = try unique(
-                variants.map {
+            let normalizedPrefixes = try unique(
+                allPrefixes.map {
                     try parseHost($0).rawValue
                 }
             )
 
             let expandedHosts = try expand(
                 hosts: hosts,
-                variantPrefixes: normalizedVariants,
-                includeVariantCombinations: includeVariantCombinations,
-                includeVariantPermutations: includeVariantPermutations
+                prefixes: normalizedPrefixes,
+                combinations: combinations,
+                permutations: permutations
             )
 
             return .init(
@@ -110,6 +113,46 @@ extension Prebuilt {
                     includeApex: includeApex
                 )
             )
+        }
+
+        /// Whether `host` (a `Host` header value: case, a port and a
+        /// trailing dot are ignored) is one this pattern accepts.
+        public func matches(
+            _ host: String
+        ) -> Bool {
+            let name = Self.hostName(host)
+            guard !name.isEmpty else { return false }
+
+            switch kind {
+            case .exactHosts(let hosts):
+                return hosts.contains { $0.rawValue.lowercased() == name }
+
+            case .subdomains(let base, let includeApex):
+                let base = base.rawValue.lowercased()
+                if name == base { return includeApex }
+                return name.hasSuffix("." + base)
+            }
+        }
+
+        /// `Example.com:8080.` → `example.com`; IPv6 literals keep their brackets.
+        static func hostName(
+            _ host: String
+        ) -> String {
+            var name = host.trimmingCharacters(in: .whitespaces).lowercased()
+
+            if name.hasPrefix("[") {
+                if let end = name.firstIndex(of: "]") {
+                    name = String(name[...end])
+                }
+            } else if let colon = name.lastIndex(of: ":") {
+                name = String(name[..<colon])
+            }
+
+            while name.hasSuffix(".") {
+                name.removeLast()
+            }
+
+            return name
         }
 
         public func rules(
@@ -179,7 +222,7 @@ extension Prebuilt {
             do {
                 return try DomainNameParser.parse(host)
             } catch {
-                throw CORSOriginPatternError.invalidHost(
+                throw HostPatternError.invalidHost(
                     host,
                     error
                 )
@@ -188,18 +231,18 @@ extension Prebuilt {
 
         private static func expand(
             hosts: [DomainName],
-            variantPrefixes: [String],
-            includeVariantCombinations: Bool,
-            includeVariantPermutations: Bool
+            prefixes: [String],
+            combinations: Bool,
+            permutations: Bool
         ) throws -> [DomainName] {
-            guard !variantPrefixes.isEmpty else {
+            guard !prefixes.isEmpty else {
                 return hosts
             }
 
-            let prefixGroups = variantPrefixGroups(
-                variantPrefixes,
-                includeCombinations: includeVariantCombinations,
-                includePermutations: includeVariantPermutations
+            let prefixGroups = groups(
+                prefixes,
+                combine: combinations,
+                permute: permutations
             )
 
             var expanded = hosts
@@ -217,28 +260,30 @@ extension Prebuilt {
             return expanded
         }
 
-        private static func variantPrefixGroups(
-            _ variants: [String],
-            includeCombinations: Bool,
-            includePermutations: Bool
+        /// The prefix groups put before each host: each prefix alone, or
+        /// every combination (`test.www`), in every order when `permute`.
+        private static func groups(
+            _ prefixes: [String],
+            combine: Bool,
+            permute: Bool
         ) -> [[String]] {
-            guard !variants.isEmpty else {
+            guard !prefixes.isEmpty else {
                 return []
             }
 
-            if !includeCombinations {
-                return variants.map {
+            if !combine {
+                return prefixes.map {
                     [$0]
                 }
             }
 
-            if includePermutations {
+            if permute {
                 var groups: [[String]] = []
 
-                for length in 1...variants.count {
+                for length in 1...prefixes.count {
                     groups.append(
                         contentsOf: permutations(
-                            variants,
+                            prefixes,
                             length: length
                         )
                     )
@@ -248,7 +293,7 @@ extension Prebuilt {
             }
 
             return orderedSubsets(
-                variants
+                prefixes
             )
         }
 

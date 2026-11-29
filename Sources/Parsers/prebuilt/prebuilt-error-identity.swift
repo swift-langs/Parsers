@@ -175,8 +175,8 @@ extension Prebuilt.DecimalNumberParserError: ErrorNamespaced, ErrorDispositionPr
     public var errorDisposition: ErrorDisposition? { .invalid_input }
 }
 
-extension Prebuilt.CORSOriginPatternError: ErrorNamespaced, ErrorDispositionProviding {
-    public static let errorNamespace = "parsers.cors_origin_pattern"
+extension Prebuilt.HostPatternError: ErrorNamespaced, ErrorDispositionProviding {
+    public static let errorNamespace = "parsers.host_pattern"
 
     public var errorCode: String {
         switch self {

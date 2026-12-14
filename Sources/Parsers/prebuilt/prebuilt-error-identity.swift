@@ -122,6 +122,7 @@ extension Prebuilt.EmailParserError: ErrorNamespaced, ErrorDispositionProviding 
         case .emptyDomain: return "empty_domain"
         case .missingAt: return "missing_at"
         case .invalidCharacter: return "invalid_character"
+        case .tooLong: return "too_long"
         }
     }
 
@@ -169,6 +170,7 @@ extension Prebuilt.DecimalNumberParserError: ErrorNamespaced, ErrorDispositionPr
         case .unitNotAllowed: return "unit_not_allowed"
         case .negativeNotAllowed: return "negative_not_allowed"
         case .outOfRange: return "out_of_range"
+        case .tooManyDigits: return "too_many_digits"
         }
     }
 

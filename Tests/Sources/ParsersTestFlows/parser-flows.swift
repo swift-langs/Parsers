@@ -7,6 +7,7 @@ enum ParserTestSuite {
     ) {
         prebuiltIPAddressRegressionSuite
         prebuiltDecimalNumberSuite
+        prebuiltSecurityScanSuite
         prebuiltHostPatternSuite
         prebuiltBylineSuite
         markdownStructuredContentSuite

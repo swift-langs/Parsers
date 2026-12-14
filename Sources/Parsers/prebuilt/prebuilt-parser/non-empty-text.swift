@@ -193,8 +193,7 @@ extension Prebuilt {
                 }
 
                 if !isNewline,
-                   let scalar = character.unicodeScalars.first,
-                   Prebuilt.isControlScalar(scalar) {
+                   character.unicodeScalars.contains(where: Prebuilt.isControlScalar) {
                     throw NonEmptyTextParserError.invalidCharacter(
                         character,
                         location: Prebuilt.loc(in: input, offset: cursor.offset)

@@ -14,6 +14,21 @@ extension Prebuilt {
         return v < 0x20 || v == 0x7F || (0x80...0x9F).contains(v)
     }
 
+    /// The character's scalar when it is exactly one ASCII scalar. A `Character` is a
+    /// whole grapheme cluster, so `a` + ZWJ or `a` + U+0307 is one character whose first
+    /// scalar is ASCII; checking only that scalar lets the rest through unseen.
+    @inline(__always)
+    static func asciiScalar(_ ch: Character) -> Unicode.Scalar? {
+        let scalars = ch.unicodeScalars
+        guard let s = scalars.first,
+              s.isASCII,
+              scalars.index(after: scalars.startIndex) == scalars.endIndex
+        else {
+            return nil
+        }
+        return s
+    }
+
     static func loc(in input: String, offset: Int) -> Position? {
         var line = 1
         var col = 1

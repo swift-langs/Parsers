@@ -55,7 +55,7 @@ extension Prebuilt {
             var sawNonWS = false
 
             while let ch = cursor.peek() {
-                if let s = ch.unicodeScalars.first, Prebuilt.isControlScalar(s) {
+                if ch.unicodeScalars.contains(where: Prebuilt.isControlScalar) {
                     throw HoneypotParserError.mustBeEmpty
                 }
 

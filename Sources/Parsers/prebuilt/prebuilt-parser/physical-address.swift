@@ -106,7 +106,7 @@ extension Prebuilt {
 
             for _ in 0..<4 {
                 guard let ch = cursor.peek() else { throw invalidFormat() }
-                guard let s = ch.unicodeScalars.first, s.isASCII else {
+                guard let s = Prebuilt.asciiScalar(ch) else {
                     throw PostalCodeNLParserError.invalidCharacter(ch, location: Prebuilt.loc(in: input, offset: cursor.offset))
                 }
                 let v = s.value
@@ -131,7 +131,7 @@ extension Prebuilt {
 
             for _ in 0..<2 {
                 guard let ch = cursor.peek() else { throw invalidFormat() }
-                guard let s = ch.unicodeScalars.first, s.isASCII else {
+                guard let s = Prebuilt.asciiScalar(ch) else {
                     throw PostalCodeNLParserError.invalidCharacter(ch, location: Prebuilt.loc(in: input, offset: cursor.offset))
                 }
                 var v = s.value
@@ -250,8 +250,7 @@ extension Prebuilt {
             digits.reserveCapacity(5)
 
             while let ch = cursor.peek(),
-                  let s = ch.unicodeScalars.first,
-                  s.isASCII,
+                  let s = Prebuilt.asciiScalar(ch),
                   (48...57).contains(s.value),
                   digits.count < 5
             {
@@ -278,7 +277,7 @@ extension Prebuilt {
                     continue
                 }
 
-                guard let s = ch.unicodeScalars.first, s.isASCII else {
+                guard let s = Prebuilt.asciiScalar(ch) else {
                     throw HouseNumberParserError.invalidCharacter(ch, location: locNow())
                 }
 

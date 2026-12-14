@@ -69,9 +69,12 @@ extension Prebuilt {
         case emptyDomain
         case missingAt
         case invalidCharacter(Character, location: Position?)
+        case tooLong(maximumBytes: Int)
 
         public var errorDescription: String? {
             switch self {
+            case .tooLong(let maximum):
+                return "Email address is longer than \(maximum) bytes"
             case .emptyLocalPart:
                 return "Local part cannot be empty"
             case .emptyDomain:
@@ -88,6 +91,9 @@ extension Prebuilt {
 
     public struct EmailParser: Parser, Sendable {
         public typealias Output = EmailAddress
+
+        /// RFC 5321's limit on a forward path, less the angle brackets.
+        public static let maximumBytes = 254
 
         public init() {}
 
@@ -156,8 +162,15 @@ extension Prebuilt {
                 }
             }
 
+            var bytes = 0
+
             while let ch = cursor.peek() {
-                if let s = ch.unicodeScalars.first, badScalar(s) {
+                bytes += ch.utf8.count
+                if bytes > maximumBytes {
+                    throw EmailParserError.tooLong(maximumBytes: maximumBytes)
+                }
+
+                if ch.unicodeScalars.contains(where: badScalar) {
                     throw invalid(ch, input: input, offset: cursor.offset)
                 }
 
@@ -191,7 +204,7 @@ extension Prebuilt {
 
                 case .domain:
                     // Must be ASCII host-ish domain for this "simple" parser.
-                    guard let s = ch.unicodeScalars.first, s.isASCII else {
+                    guard let s = Prebuilt.asciiScalar(ch) else {
                         throw invalid(ch, input: input, offset: cursor.offset)
                     }
 
@@ -256,7 +269,7 @@ extension Prebuilt {
         }
 
         static func isAllowedLocal(_ ch: Character) -> Bool {
-            guard let s = ch.unicodeScalars.first, s.isASCII else { return false }
+            guard let s = Prebuilt.asciiScalar(ch) else { return false }
             let v = s.value
 
             // a-z A-Z 0-9

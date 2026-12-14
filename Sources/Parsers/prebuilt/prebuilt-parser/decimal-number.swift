@@ -65,6 +65,8 @@ extension Prebuilt {
         case unitNotAllowed(String)
         case negativeNotAllowed
         case outOfRange(min: Decimal?, max: Decimal?, actual: Decimal)
+        /// More significant digits than `Decimal` holds exactly, or a value past its range.
+        case tooManyDigits(maximum: Int)
 
         public var errorDescription: String? {
             switch self {
@@ -90,6 +92,8 @@ extension Prebuilt {
                 let lower = min.map { "\($0)" } ?? "-∞"
                 let upper = max.map { "\($0)" } ?? "∞"
                 return "Number out of range \(lower)...\(upper), got \(actual)"
+            case .tooManyDigits(let maximum):
+                return "Number has more than \(maximum) significant digits or is too large"
             }
         }
     }
@@ -222,8 +226,14 @@ extension Prebuilt {
                 throw DecimalNumberParserError.unitNotAllowed("%")
             }
 
-            let magnitude = try body(text, input: input, policy: config.decimalSeparator)
-            var value = magnitude * multiplier
+            var magnitude = try body(text, input: input, policy: config.decimalSeparator)
+            var value = Decimal()
+            // `Decimal *` answers NaN on overflow, and NaN compares false with any bound.
+            guard NSDecimalMultiply(&value, &magnitude, &multiplier, .plain) == .noError,
+                  value.isFinite
+            else {
+                throw DecimalNumberParserError.tooManyDigits(maximum: maximumSignificantDigits)
+            }
             if negative, value != 0 {
                 guard config.allowsNegative else {
                     throw DecimalNumberParserError.negativeNotAllowed
@@ -243,6 +253,9 @@ extension Prebuilt {
                 unit: unit
             )
         }
+
+        /// `Decimal` keeps 38 significant digits; more would be rounded silently.
+        public static let maximumSignificantDigits = 38
 
         // MARK: - affixes
 
@@ -392,10 +405,20 @@ extension Prebuilt {
                 previousWasSeparator = true
             }
 
-            guard digits.contains(where: isDigit),
-                  let value = Decimal(string: digits, locale: Locale(identifier: "en_US_POSIX"))
-            else {
+            guard digits.contains(where: isDigit) else {
                 throw DecimalNumberParserError.noDigits
+            }
+
+            let significant = digits.drop { $0 == "0" || $0 == "." }.filter(isDigit).count
+            guard significant <= maximumSignificantDigits else {
+                throw DecimalNumberParserError.tooManyDigits(maximum: maximumSignificantDigits)
+            }
+
+            guard let value = Decimal(string: digits, locale: Locale(identifier: "en_US_POSIX")) else {
+                throw DecimalNumberParserError.noDigits
+            }
+            guard value.isFinite else {
+                throw DecimalNumberParserError.tooManyDigits(maximum: maximumSignificantDigits)
             }
             return value
         }

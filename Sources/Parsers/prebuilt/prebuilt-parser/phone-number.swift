@@ -164,7 +164,7 @@ extension Prebuilt {
                 }
 
                 // Now reject control chars
-                if let s = ch.unicodeScalars.first, isControlScalar(s) {
+                if ch.unicodeScalars.contains(where: isControlScalar) {
                     throw PhoneParserError.invalidCharacter(ch, location: loc(in: input, offset: cursor.offset))
                 }
 
@@ -198,7 +198,7 @@ extension Prebuilt {
 
         @inline(__always)
         static func isDigit(_ ch: Character) -> Bool {
-            guard let s = ch.unicodeScalars.first, s.isASCII else { return false }
+            guard let s = Prebuilt.asciiScalar(ch) else { return false }
             return (48...57).contains(s.value)
         }
 

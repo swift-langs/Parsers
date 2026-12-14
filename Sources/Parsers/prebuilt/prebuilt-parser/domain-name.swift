@@ -96,7 +96,7 @@ extension Prebuilt {
                 if ch == " " || ch == "\t" || ch == "\n" || ch == "\r" {
                     break
                 }
-                guard let s = ch.unicodeScalars.first, s.isASCII else {
+                guard let s = Prebuilt.asciiScalar(ch) else {
                     throw DomainNameParserError.invalidCharacter(ch, location: loc(in: input, offset: cursor.offset))
                 }
                 let v = UInt8(s.value)
@@ -290,7 +290,7 @@ extension Prebuilt {
 
             while let ch = cursor.peek() {
                 if ch == ":" { break }
-                guard let s = ch.unicodeScalars.first, s.isASCII else {
+                guard let s = Prebuilt.asciiScalar(ch) else {
                     throw OriginParserError.invalidCharacter(ch, location: loc(in: input, offset: cursor.offset))
                 }
                 let v = UInt8(s.value)
@@ -331,7 +331,7 @@ extension Prebuilt {
                         cursor.advance()
                         break
                     }
-                    guard let s = ch.unicodeScalars.first, s.isASCII else {
+                    guard let s = Prebuilt.asciiScalar(ch) else {
                         throw OriginParserError.invalidCharacter(ch, location: loc(in: input, offset: cursor.offset))
                     }
                     let v = UInt8(s.value)
@@ -354,7 +354,7 @@ extension Prebuilt {
                 while let ch = cursor.peek() {
                     if ch == ":" { break }
 
-                    guard let s = ch.unicodeScalars.first, s.isASCII else {
+                    guard let s = Prebuilt.asciiScalar(ch) else {
                         throw OriginParserError.invalidCharacter(ch, location: loc(in: input, offset: cursor.offset))
                     }
                     let v = UInt8(s.value)
@@ -387,7 +387,7 @@ extension Prebuilt {
                 var digits = 0
 
                 while let ch = cursor.peek() {
-                    guard let s = ch.unicodeScalars.first, s.isASCII else {
+                    guard let s = Prebuilt.asciiScalar(ch) else {
                         throw OriginParserError.invalidCharacter(ch, location: loc(in: input, offset: cursor.offset))
                     }
                     let v = s.value

@@ -1,5 +1,5 @@
 {
-  "originHash" : "a2b8f08d20d5f2d106ac200e88f93dce739859c43515df0fb153f3232608b1aa",
+  "originHash" : "cfc238b41d2370afa4ab47e7b856afef3f55fddbdc98aaaa6c895e2b469f8853",
   "pins" : [
     {
       "identity" : "atomos",
@@ -16,7 +16,7 @@
       "location" : "https://github.com/swift-dsl/DSL.git",
       "state" : {
         "branch" : "master",
-        "revision" : "d6c5c62eef57fed529d68fb970ef38e226ba0f64"
+        "revision" : "7bf79b2f6d56344199a245cc47e4f2086775ecec"
       }
     },
     {
@@ -25,7 +25,7 @@
       "location" : "https://github.com/swift-lco/Errors.git",
       "state" : {
         "branch" : "master",
-        "revision" : "c0555ee1f867ae71029b6ee06380337887131fe2"
+        "revision" : "9ecda105df41ef077cc41cb7043b5d44abcd02f9"
       }
     },
     {
@@ -43,7 +43,7 @@
       "location" : "https://github.com/swift-langs/Lexing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "142a5a82cf7590a56046e35dc08b2bba7e57b14b"
+        "revision" : "511965d70f2dbfd2d08eb1eb4460d90705be65c3"
       }
     },
     {
@@ -61,7 +61,7 @@
       "location" : "https://github.com/swift-langs/Parsing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "309f9cddd8379816e0440891b9fdcfcd30d5f2d4"
+        "revision" : "77ae9c495da7e86e424f17fb1a293533a056ab20"
       }
     },
     {
@@ -79,7 +79,7 @@
       "location" : "https://github.com/swift-lco/Primitives.git",
       "state" : {
         "branch" : "master",
-        "revision" : "05431e58c105831a155d4a3759309ff1e1e30a88"
+        "revision" : "c31ebf5e78e2bd254c9d678cc08b6edbfce9b8c7"
       }
     },
     {
@@ -106,7 +106,7 @@
       "location" : "https://github.com/swift-tooling/Testing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "46974bc10780857c246586f5eca4a73dd5c21f4d"
+        "revision" : "90e55bb1c86e782e33601d51771f271194e959d6"
       }
     }
   ],

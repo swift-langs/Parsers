@@ -31,6 +31,7 @@ let package = Package(
 
         .package(url: "https://github.com/swift-tooling/Testing.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Errors.git", branch: "master"),
+        .package(url: "https://github.com/swift-lco/Primitives.git", branch: "master"),
         .package(path: ".."),
     ],
     targets: [
@@ -56,6 +57,7 @@ let package = Package(
             dependencies: [
                 .product(name: "Parsers", package: "Parsers"),
                 .product(name: "Errors", package: "Errors"),
+                .product(name: "Primitives", package: "Primitives"),
                 .product(name: "Testing", package: "Testing"),
             ]
         ),

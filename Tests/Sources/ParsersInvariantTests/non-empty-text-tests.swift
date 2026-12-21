@@ -131,6 +131,7 @@ public enum ParsersInvariantTestsSuite {
         title: "Prebuilt invariant tests",
         tags: ["parsers", "invariant"]
     ) {
+        Test("pkl-invariant-raws", tags: ["pkl"]) { try test_pkl_invariant_raws() }
         Test("nonempty-default", tags: ["nonempty"]) { try test_default_normalization() }
         Test("nonempty-config", tags: ["nonempty"]) { try test_configurable_normalization() }
         Test("nonempty-intrinsic", tags: ["nonempty"]) { try test_intrinsic_invariant_and_empty_priority() }

@@ -5,21 +5,16 @@ public extension Prebuilt.DateSpecificationParser {
     /// Syntax of the ISO calendar-date literals accepted by DateSpecificationParser.
     /// Calendar validity, time zones, and date inference remain semantic concerns.
     static func isoLanguage() throws -> Grammar.Language {
-        try Grammar.Language(
+        let digits = Grammar.Terminal("digits", .regex("[+]?[0-9]+"), role: "number")
+        return try Grammar.Language(
             name: "iso_date",
-            start: "date",
-            productions: [
-                .init(name: "date", expression: .sequence([
-                    .field("year", .symbol(.terminal("digits"))),
-                    .literal("-"),
-                    .field("month", .symbol(.terminal("digits"))),
-                    .literal("-"),
-                    .field("day", .symbol(.terminal("digits")))
-                ]))
-            ],
-            terminals: [
-                .init(name: "digits", pattern: .regex("[+]?[0-9]+"), role: "number")
-            ]
+            start: Grammar.Rule("date") {
+                digits.field("year")
+                "-"
+                digits.field("month")
+                "-"
+                digits.field("day")
+            }
         )
     }
 }

@@ -43,7 +43,7 @@
       "location" : "https://github.com/swift-langs/Lexing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "142a5a82cf7590a56046e35dc08b2bba7e57b14b"
+        "revision" : "94f2821ff62503b71c345b8c087044d173390350"
       }
     },
     {
@@ -61,7 +61,7 @@
       "location" : "https://github.com/swift-langs/Parsing.git",
       "state" : {
         "branch" : "master",
-        "revision" : "c957d985effb62a9fe795cbac617ae790a5eaeba"
+        "revision" : "be5e3bf64ab1625a002c1ccfa55cec0ff2fc1480"
       }
     },
     {

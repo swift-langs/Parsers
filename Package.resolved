@@ -1,5 +1,5 @@
 {
-  "originHash" : "a93486c6d7ccb5f28fc2380f06a75e2ab20de898d4b1810a5f8268d7afc9515a",
+  "originHash" : "f816eef42a63f88b2c80ad1e1a9247d20bd0c12ed519c5486120cdbe75a5d144",
   "pins" : [
     {
       "identity" : "atomos",
@@ -34,7 +34,7 @@
       "location" : "https://github.com/swift-langs/Grammar.git",
       "state" : {
         "branch" : "master",
-        "revision" : "3543fba2d80dd915f88f415e54b2a603d57a22c2"
+        "revision" : "fc0c62a296143306bce564e7d32307b8eddaf26b"
       }
     },
     {

@@ -1,5 +1,6 @@
 import enum Grammar.Grammar
 import GrammarParsing
+import GrammarPrimitives
 
 public extension Pkl {
     /// The supported Pkl configuration subset, independent of model decoding.
@@ -58,12 +59,12 @@ public extension Pkl {
                 .init(name: "element", expression: element)
             ],
             terminals: [
-                .init(name: "quoted", pattern: .regex(#""([^"\\]|\\.)*""#), role: "string"),
+                .quoted,
                 .init(name: "identifier", pattern: .regex(#"[\p{L}_][\p{L}\p{Nd}_.-]*"#), role: "variable"),
                 .init(name: "number", pattern: .regex(#"[0-9]+(?:\.[0-9]*)?"#), role: "number")
             ],
             extras: [
-                .pattern(#"[ \t\r\n]+"#),
+                Grammar.whitespace.expression,
                 .pattern(#"//[^\r\n]*"#),
                 .pattern(#"#[^\r\n]*"#),
                 .pattern(#"/\*([^*]|\*+[^*/])*\*+/"#)

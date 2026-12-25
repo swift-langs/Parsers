@@ -2,7 +2,7 @@ import Errors
 import Foundation
 import Parsing
 import Parsers
-import Testing
+import TestFlows
 
 func test_nonempty_newlines() throws {
     let defaultValue = try Prebuilt.NonEmptyText("first\nsecond")

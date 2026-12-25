@@ -29,7 +29,7 @@ let package = Package(
         .package(url: "https://github.com/swift-lco/Position.git", branch: "master"),
         .package(url: "https://github.com/swift-dsl/DSL.git", branch: "master"),
 
-        .package(url: "https://github.com/swift-tooling/Testing.git", branch: "master"),
+        .package(url: "https://github.com/swift-tooling/TestFlows.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Errors.git", branch: "master"),
         .package(url: "https://github.com/swift-lco/Primitives.git", branch: "master"),
         .package(path: ".."),
@@ -49,7 +49,7 @@ let package = Package(
                 .product(name: "SyntaxLSP", package: "Syntax"),
                 .product(name: "DSL", package: "DSL"),
                 .product(name: "Position", package: "Position"),
-                .product(name: "Testing", package: "Testing"),
+                .product(name: "TestFlows", package: "TestFlows"),
             ]
         ),
         .executableTarget(
@@ -58,7 +58,7 @@ let package = Package(
                 .product(name: "Parsers", package: "Parsers"),
                 .product(name: "Errors", package: "Errors"),
                 .product(name: "Primitives", package: "Primitives"),
-                .product(name: "Testing", package: "Testing"),
+                .product(name: "TestFlows", package: "TestFlows"),
             ]
         ),
     ]

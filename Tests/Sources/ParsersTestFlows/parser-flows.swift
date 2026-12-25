@@ -1,4 +1,4 @@
-import Testing
+import TestFlows
 
 enum ParserTestSuite {
     static let suite = TestSuite(

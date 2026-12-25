@@ -1,7 +1,7 @@
 import Foundation
 import Parsing
 import Parsers
-import Testing
+import TestFlows
 
 private func test_default_normalization() throws {
     let value = try Prebuilt.NonEmptyText("  alpha   beta  ")

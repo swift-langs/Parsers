@@ -8,7 +8,7 @@ import Parsers
 import Parsing
 import Position
 import SyntaxLSP
-import Testing
+import TestFlows
 
 extension ParserTestSuite {
     static let pklGrammarSuite = TestSuite(

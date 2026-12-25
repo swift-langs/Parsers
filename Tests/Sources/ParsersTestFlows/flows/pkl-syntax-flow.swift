@@ -1,6 +1,6 @@
 import Parsers
 import Position
-import Testing
+import TestFlows
 
 extension ParserTestSuite {
     static let pklSyntaxSuite = TestSuite(

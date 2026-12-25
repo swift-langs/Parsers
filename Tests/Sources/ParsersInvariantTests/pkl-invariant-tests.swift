@@ -1,7 +1,7 @@
 import Foundation
 import Parsers
 import Primitives
-import Testing
+import TestFlows
 
 private struct Link: CodableInvariant, Equatable {
     let raw: URL

@@ -6,7 +6,7 @@ import GrammarTreeSitter
 import Lexing
 import Parsers
 import SyntaxLSP
-import Testing
+import TestFlows
 
 extension ParserTestSuite {
     static let grammarISODateSuite = TestSuite("date.grammar.adoption") {

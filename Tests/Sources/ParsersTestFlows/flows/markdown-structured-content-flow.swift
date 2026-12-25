@@ -1,6 +1,6 @@
 import DSL
 import ParsersStructuredContent
-import Testing
+import TestFlows
 
 extension ParserTestSuite {
     static let markdownStructuredContentSuite = TestSuite(

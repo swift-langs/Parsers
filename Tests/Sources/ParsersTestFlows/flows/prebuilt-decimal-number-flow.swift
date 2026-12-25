@@ -1,7 +1,7 @@
 import Foundation
 import Parsers
 import Parsing
-import Testing
+import TestFlows
 
 extension ParserTestSuite {
     static let prebuiltDecimalNumberSuite = TestSuite(

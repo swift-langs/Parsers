@@ -1,7 +1,7 @@
 import Foundation
 import Parsers
 import Parsing
-import Testing
+import TestFlows
 
 // Security scan 2026-12-12: F20 (validators checked only a character's first scalar),
 // F29 (decimal overflow became NaN and passed `maximum`), F32 (long dotted email domains

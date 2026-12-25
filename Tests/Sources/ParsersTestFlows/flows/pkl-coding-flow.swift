@@ -1,6 +1,6 @@
 import Foundation
 import Parsers
-import Testing
+import TestFlows
 
 extension ParserTestSuite {
     static let pklCodingSuite = TestSuite(

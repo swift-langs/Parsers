@@ -1,5 +1,5 @@
 import Parsers
-import Testing
+import TestFlows
 
 extension ParserTestSuite {
     static let prebuiltHostPatternSuite = TestSuite(

@@ -1,7 +1,7 @@
 import Foundation
 import Parsing
 import Parsers
-import Testing
+import TestFlows
 
 func test_bounded_integer_limits() throws {
     let maximum = try Prebuilt.BoundedIntegerParser.parse(

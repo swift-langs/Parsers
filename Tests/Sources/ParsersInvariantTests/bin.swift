@@ -1,17 +1,8 @@
-import Testing
-
-private enum ParsersInvariantTestFailure: Swift.Error {
-    case failed
-}
+import TestFlows
 
 @main
 enum ParsersInvariantTestMain {
-    static func main() async throws {
-        let reporter = PlainTextTestReporter()
-        let result = await TestRunner.run(ParsersInvariantTestsSuite.suite, sink: reporter)
-        print(await reporter.rendered())
-        if result.isFailure {
-            throw ParsersInvariantTestFailure.failed
-        }
+    static func main() async {
+        await TestFlowCLI.run(ParsersInvariantTestsSuite.suite)
     }
 }
